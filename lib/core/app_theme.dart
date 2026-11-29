@@ -18,6 +18,7 @@ abstract class AppThemes {
       displayMedium: TextStyle(
         color: AppColors.white,
         fontWeight: .w900,
+        fontFamily: FontFamily.audiowide,
         fontSize: 48,
       ),
       titleLarge: TextStyle(
@@ -27,6 +28,12 @@ abstract class AppThemes {
       ),
 
       titleMedium: TextStyle(
+        color: AppColors.white,
+        fontWeight: .w300,
+        fontFamily: FontFamily.spaceGrotesk,
+        fontSize: 16,
+      ),
+      titleSmall: TextStyle(
         color: AppColors.white,
         fontWeight: .w300,
         fontFamily: FontFamily.spaceGrotesk,

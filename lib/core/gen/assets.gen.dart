@@ -37,6 +37,10 @@ class $AssetsIconsGen {
   AssetGenImage get ageRange7187713 =>
       const AssetGenImage('assets/icons/age-range_7187713.png');
 
+  /// File path: assets/icons/download.png
+  AssetGenImage get download =>
+      const AssetGenImage('assets/icons/download.png');
+
   /// File path: assets/icons/fi-rr-calendar.svg
   SvgGenImage get fiRrCalendar =>
       const SvgGenImage('assets/icons/fi-rr-calendar.svg');
@@ -61,15 +65,26 @@ class $AssetsIconsGen {
   SvgGenImage get iconsaxWeight =>
       const SvgGenImage('assets/icons/iconsax-weight.svg');
 
+  /// File path: assets/icons/instagram.png
+  AssetGenImage get instagram =>
+      const AssetGenImage('assets/icons/instagram.png');
+
   /// File path: assets/icons/logout-svgrepo-com.svg
   SvgGenImage get logoutSvgrepoCom =>
       const SvgGenImage('assets/icons/logout-svgrepo-com.svg');
+
+  /// File path: assets/icons/more.png
+  AssetGenImage get more => const AssetGenImage('assets/icons/more.png');
 
   /// Directory path: assets/icons/navbar
   $AssetsIconsNavbarGen get navbar => const $AssetsIconsNavbarGen();
 
   /// File path: assets/icons/scale.png
   AssetGenImage get scale => const AssetGenImage('assets/icons/scale.png');
+
+  /// File path: assets/icons/whatsapp-icon.png
+  AssetGenImage get whatsappIcon =>
+      const AssetGenImage('assets/icons/whatsapp-icon.png');
 
   /// File path: assets/icons/worldwide 1.svg
   SvgGenImage get worldwide1 =>
@@ -82,14 +97,18 @@ class $AssetsIconsGen {
     vector22,
     ageRange,
     ageRange7187713,
+    download,
     fiRrCalendar,
     iconsaxChart,
     iconsaxLanguageCircle,
     iconsaxMessageBubble,
     iconsaxSaveMinus,
     iconsaxWeight,
+    instagram,
     logoutSvgrepoCom,
+    more,
     scale,
+    whatsappIcon,
     worldwide1,
   ];
 }

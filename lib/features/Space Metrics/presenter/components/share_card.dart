@@ -128,13 +128,21 @@ class _ShareCardState extends State<ShareCard> {
 
       if (!mounted) return;
 
-      AppSnackBar.show(context: context, success: true,text: Platform.isWindows
-                ? context.tr('Image saved to Downloads successfully!')
-                : context.tr('Image saved to Gallery successfully!'),);
+      AppSnackBar.show(
+        context: context,
+        success: true,
+        text: Platform.isWindows
+            ? context.tr('Image saved to Downloads successfully!')
+            : context.tr('Image saved to Gallery successfully!'),
+      );
     } catch (e) {
       if (!mounted) return;
 
-      AppSnackBar.show(context: context, success: false,text: context.trf('Download failed: {error}', {'error': e}));
+      AppSnackBar.show(
+        context: context,
+        success: false,
+        text: context.trf('Download failed: {error}', {'error': e}),
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -174,7 +182,11 @@ class _ShareCardState extends State<ShareCard> {
     } catch (e) {
       if (!mounted) return;
 
-      AppSnackBar.show(context: context, success: false,text: context.trf('Sharing failed: {error}', {'error': e}));
+      AppSnackBar.show(
+        context: context,
+        success: false,
+        text: context.trf('Sharing failed: {error}', {'error': e}),
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -213,28 +225,40 @@ class _ShareCardState extends State<ShareCard> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 _ShareAction(
-                  icon: Icons.camera_alt_outlined,
+                  icon: Assets.icons.instagram.image(
+                    width: 35,
+                    color: AppColors.primary,
+                  ),
                   label: 'Instagram',
                   onTap: _shareImage,
                   isLoading: _isProcessing,
                 ),
 
                 _ShareAction(
-                  icon: Icons.chat_bubble_outline,
+                  icon: Assets.icons.whatsappIcon.image(
+                    width: 35,
+                    color: AppColors.primary,
+                  ),
                   label: 'WhatsApp',
                   onTap: _shareImage,
                   isLoading: _isProcessing,
                 ),
 
                 _ShareAction(
-                  icon: Icons.file_download_outlined,
+                  icon: Assets.icons.download.image(
+                    width: 35,
+                    color: AppColors.primary,
+                  ),
                   label: 'Download',
                   onTap: _downloadImage,
                   isLoading: _isProcessing,
                 ),
 
                 _ShareAction(
-                  icon: Icons.more_horiz,
+                  icon: Assets.icons.more.image(
+                    width: 35,
+                    color: AppColors.primary,
+                  ),
                   label: 'More',
                   onTap: _shareImage,
                   isLoading: _isProcessing,
@@ -335,7 +359,7 @@ class _ShareVisualCard extends StatelessWidget {
                                     borderRadius: 20,
                                   ),
                                   child: Container(
-                                    width: width * 0.3,
+                                    width: width * 0.35,
                                     padding: EdgeInsets.symmetric(
                                       horizontal: 20,
                                       vertical: 5,
@@ -350,11 +374,9 @@ class _ShareVisualCard extends StatelessWidget {
                                         ),
                                         Text(
                                           context.tr('Share'),
-                                          style: TextStyle(
-                                            color: AppColors.white,
-                                            fontSize: width * 0.045,
-                                            fontWeight: FontWeight.w500,
-                                          ),
+                                          style: Theme.of(
+                                            context,
+                                          ).textTheme.titleLarge,
                                         ),
                                       ],
                                     ),
@@ -370,11 +392,7 @@ class _ShareVisualCard extends StatelessWidget {
                               context.trf('On {planet} you weigh', {
                                 'planet': context.tr(planetName),
                               }),
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: width * 0.045,
-                                fontWeight: FontWeight.w400,
-                              ),
+                              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: .w700)
                             ),
 
                             SizedBox(height: height * 0.025),
@@ -386,21 +404,14 @@ class _ShareVisualCard extends StatelessWidget {
                               children: [
                                 Text(
                                   weight,
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: width * 0.085,
-                                    fontWeight: FontWeight.w400,
-                                  ),
+                                  style: Theme.of(context).textTheme.displayMedium
                                 ),
 
                                 const SizedBox(width: 10),
 
                                 Text(
                                   context.tr('Kg'),
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: width * 0.048,
-                                  ),
+                                  style: Theme.of(context).textTheme.titleMedium
                                 ),
                               ],
                             ),
@@ -496,11 +507,7 @@ class _InfoBadge extends StatelessWidget {
           ),
           Text(
             text,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 17,
-              fontWeight: FontWeight.w500,
-            ),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight:.w600 )
           ),
         ],
       ),
@@ -513,7 +520,7 @@ class _InfoBadge extends StatelessWidget {
 // ==========================================
 
 class _ShareAction extends StatelessWidget {
-  final IconData icon;
+  final Image icon;
   final String label;
   final VoidCallback onTap;
   final bool isLoading;
@@ -551,7 +558,7 @@ class _ShareAction extends StatelessWidget {
                           color: Colors.white,
                         ),
                       )
-                    : Icon(icon, color: Colors.white, size: 31),
+                    : icon,
               ),
             ),
 
@@ -561,7 +568,9 @@ class _ShareAction extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 context.tr(label),
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleSmall?.copyWith(color: AppColors.white),
               ),
             ),
           ],
