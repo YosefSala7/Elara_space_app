@@ -4,6 +4,10 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
+import 'package:space_app/core/components/app_snack_bar.dart';
+import 'package:space_app/core/components/branding.dart';
+import 'package:space_app/core/gen/assets.gen.dart';
 import 'package:space_app/l10n/app_localizations.dart';
 import 'package:flutter/rendering.dart';
 import 'package:gal/gal.dart';
@@ -124,23 +128,13 @@ class _ShareCardState extends State<ShareCard> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            Platform.isWindows
+      AppSnackBar.show(context: context, success: true,text: Platform.isWindows
                 ? context.tr('Image saved to Downloads successfully!')
-                : context.tr('Image saved to Gallery successfully!'),
-          ),
-        ),
-      );
+                : context.tr('Image saved to Gallery successfully!'),);
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.trf('Download failed: {error}', {'error': e})),
-        ),
-      );
+      AppSnackBar.show(context: context, success: false,text: context.trf('Download failed: {error}', {'error': e}));
     } finally {
       if (mounted) {
         setState(() {
@@ -180,11 +174,7 @@ class _ShareCardState extends State<ShareCard> {
     } catch (e) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.trf('Sharing failed: {error}', {'error': e})),
-        ),
-      );
+      AppSnackBar.show(context: context, success: false,text: context.trf('Sharing failed: {error}', {'error': e}));
     } finally {
       if (mounted) {
         setState(() {
@@ -289,120 +279,182 @@ class _ShareVisualCard extends StatelessWidget {
           return Stack(
             clipBehavior: Clip.none,
             children: [
+              Positioned(
+                left: width * 0.055,
+                right: width * 0.035,
+                top: height * 0.135,
+                bottom: height * 0.035,
+                child: Stack(
+                  children: [
+                    Container(
+                      clipBehavior: .hardEdge,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                      child: Assets.imgs.shareCardBackground.image(
+                        fit: .cover,
+                        width: .infinity,
+                        height: .infinity,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               // Main card container.
               Positioned(
                 left: width * 0.055,
                 right: width * 0.035,
                 top: height * 0.135,
                 bottom: height * 0.035,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(
-                      color: const Color(0x99D9534F),
-                      width: 1.2,
-                    ),
-                  ),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.045,
-                      vertical: height * 0.035,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Title.
-                        Align(
-                          alignment: Alignment.topCenter,
-                          child: Text(
-                            context.tr('Share'),
-                            style: TextStyle(
-                              color: const Color(0xFFE53935),
-                              fontSize: width * 0.038,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
+                child: LiquidGlassLayer(
+                  settings: LiquidGlassSettings(frost: 1),
+                  child: LiquidGlass(
+                    shape: LiquidRoundedSuperellipse(borderRadius: 24),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: const Color(0x99D9534F),
+                          width: 1.2,
                         ),
-
-                        SizedBox(height: height * 0.045),
-
-                        // Subtitle.
-                        Text(
-                          context.trf('On {planet} you weigh', {
-                            'planet': context.tr(planetName),
-                          }),
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: width * 0.035,
-                            fontWeight: FontWeight.w400,
-                          ),
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.045,
+                          vertical: height * 0.035,
                         ),
-
-                        SizedBox(height: height * 0.025),
-
-                        // Weight.
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          textBaseline: TextBaseline.alphabetic,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            // Title.
+                            Align(
+                              alignment: AlignmentGeometry.topStart,
+                              child: LiquidGlassLayer(
+                                child: LiquidGlass(
+                                  shape: LiquidRoundedSuperellipse(
+                                    borderRadius: 20,
+                                  ),
+                                  child: Container(
+                                    width: width * 0.3,
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                      vertical: 5,
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment: .spaceBetween,
+                                      children: [
+                                        Icon(
+                                          Icons.share_rounded,
+                                          color: AppColors.primary,
+                                          size: 20,
+                                        ),
+                                        Text(
+                                          context.tr('Share'),
+                                          style: TextStyle(
+                                            color: AppColors.white,
+                                            fontSize: width * 0.045,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+
+                            SizedBox(height: height * 0.045),
+
+                            // Subtitle.
                             Text(
-                              weight,
+                              context.trf('On {planet} you weigh', {
+                                'planet': context.tr(planetName),
+                              }),
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: width * 0.075,
+                                fontSize: width * 0.045,
                                 fontWeight: FontWeight.w400,
                               ),
                             ),
 
-                            const SizedBox(width: 10),
+                            SizedBox(height: height * 0.025),
 
-                            Text(
-                              context.tr('Kg'),
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: width * 0.048,
-                              ),
+                            // Weight.
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.baseline,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                Text(
+                                  weight,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: width * 0.085,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+
+                                const SizedBox(width: 10),
+
+                                Text(
+                                  context.tr('Kg'),
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: width * 0.048,
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                            SizedBox(height: height * 0.035),
+
+                            // Information badges.
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                _InfoBadge(
+                                  text: context
+                                      .tr("{age} Years")
+                                      .replaceAll('{age}', age.toString()),
+                                ),
+                              ],
                             ),
                           ],
                         ),
-
-                        SizedBox(height: height * 0.035),
-
-                        // Information badges.
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            _InfoBadge(text: age),
-
-                            _InfoBadge(text: jumpMultiplier),
-                          ],
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
               ),
 
               // Selected planet image.
-              Positioned(
-                top: 0,
-                right: 0,
-                child: SizedBox(
-                  width: width * 0.29,
-                  height: width * 0.29,
-                  child: Image(
-                    image: planetImage.image,
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) {
-                      return const Icon(
-                        Icons.public,
-                        color: Colors.white,
-                        size: 80,
-                      );
-                    },
+              Align(
+                alignment: AlignmentGeometry.topEnd,
+                child: Positioned(
+                  top: 0,
+                  right: 0,
+                  child: SizedBox(
+                    width: width * 0.29,
+                    height: width * 0.29,
+                    child: Image(
+                      image: planetImage.image,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, _, _) {
+                        return const Icon(
+                          Icons.public,
+                          color: Colors.white,
+                          size: 80,
+                        );
+                      },
+                    ),
                   ),
+                ),
+              ),
+              Align(
+                alignment: .bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: Branding(),
                 ),
               ),
             ],
@@ -425,18 +477,32 @@ class _InfoBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      width: MediaQuery.widthOf(context) * 0.40,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       decoration: BoxDecoration(
         color: const Color(0xFF2C2C2E),
         borderRadius: BorderRadius.circular(30),
       ),
-      child: Text(
-        text,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 17,
-          fontWeight: FontWeight.w500,
-        ),
+      child: Row(
+        mainAxisAlignment: .spaceBetween,
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            decoration: ShapeDecoration(
+              shape: CircleBorder(),
+              color: AppColors.primary,
+            ),
+          ),
+          Text(
+            text,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 17,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
       ),
     );
   }

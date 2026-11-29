@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:space_app/core/components/app_snack_bar.dart';
 import 'package:space_app/l10n/app_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:space_app/core/app_colors.dart';
@@ -39,15 +40,19 @@ class _SpaceMetricsState extends State<SpaceMetrics> {
     final age = double.tryParse(ageController.text);
 
     if (weight == null || age == null || weight <= 0 || age <= 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.tr('Please enter a valid weight and age'))),
+      AppSnackBar.show(
+        success: false,
+        context: context,
+        text: context.tr('Please enter a valid weight and age'),
       );
       return;
     }
 
     if (context.read<MetricsCubit>().selectedPlanet == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.tr('Please select a planet first'))),
+      AppSnackBar.show(
+        success: false,
+        context: context,
+        text: context.tr('Please select a planet first'),
       );
       return;
     }
@@ -217,11 +222,11 @@ class _SpaceMetricsState extends State<SpaceMetrics> {
 
                                   if (state is! MetricsSuccess ||
                                       planet == null) {
-                                    ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(
-                                        content: Text(
-                                          context.tr('Calculate your metrics first'),
-                                        ),
+                                    AppSnackBar.show(
+                                      success: false,
+                                      context: context,
+                                      text: context.tr(
+                                        'Calculate your metrics first',
                                       ),
                                     );
                                     return;
@@ -235,9 +240,10 @@ class _SpaceMetricsState extends State<SpaceMetrics> {
                                         planetImage: planet.image,
                                         weight: state.weight.toStringAsFixed(2),
                                         age: state.age.toStringAsFixed(2),
-                                        jumpMultiplier:
-                                            context.trf('Jump {x}×', {
-                                              'x': (1 / planet.gravity).toStringAsFixed(1),
+                                        jumpMultiplier: context
+                                            .trf('Jump {x}×', {
+                                              'x': (1 / planet.gravity)
+                                                  .toStringAsFixed(1),
                                             }),
                                       );
                                     },

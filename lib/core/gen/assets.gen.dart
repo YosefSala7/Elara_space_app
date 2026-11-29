@@ -125,6 +125,10 @@ class $AssetsImgsGen {
   /// File path: assets/imgs/saturn.png
   AssetGenImage get saturn => const AssetGenImage('assets/imgs/saturn.png');
 
+  /// File path: assets/imgs/share_card_background.jpg
+  AssetGenImage get shareCardBackground =>
+      const AssetGenImage('assets/imgs/share_card_background.jpg');
+
   /// File path: assets/imgs/uranus.png
   AssetGenImage get uranus => const AssetGenImage('assets/imgs/uranus.png');
 
@@ -142,6 +146,7 @@ class $AssetsImgsGen {
     mercury,
     neptune,
     saturn,
+    shareCardBackground,
     uranus,
     venus,
   ];

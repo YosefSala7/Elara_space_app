@@ -8,26 +8,29 @@ class Branding extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      spacing: 3,
-      mainAxisAlignment: .center,
-      children: [
-        Container(
-          width: 20,
-          height: 20,
-          decoration: ShapeDecoration(shape: CircleBorder()),
-          child: Icon(Icons.more_horiz, size: 15, color: AppColors.primary),
-        ).asGlass(clipBorderRadius: BorderRadius.circular(16)),
-        Text(
-          "Three Dots",
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w500,
-            color: AppColors.white,
-            fontFamily: FontFamily.audiowide,
+    return Directionality(
+      textDirection: .ltr,
+      child: Row(
+        spacing: 3,
+        mainAxisAlignment: .center,
+        children: [
+          Container(
+            width: 20,
+            height: 20,
+            decoration: ShapeDecoration(shape: CircleBorder()),
+            child: Icon(Icons.more_horiz, size: 15, color: AppColors.primary),
+          ).asGlass(clipBorderRadius: BorderRadius.circular(16)),
+          Text(
+            "Three Dots",
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w500,
+              color: AppColors.white,
+              fontFamily: FontFamily.audiowide,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
