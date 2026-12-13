@@ -73,7 +73,7 @@ Take a look inside Elara!
 
 ### 🎓 Learn & Explore
 
-<p align="center">   <img src="screenshots/videos.webp" width="30%" alt="Educational Videos"/>   <img src="screenshots/quizzes.webp" width="30%" alt="Interactive Quizzes"/> </p>
+<p align="center">   <img src="screenshots/videos.webp" width="30%" alt="Educational Videos"/>   <img src="screenshots/quizes.webp" width="30%" alt="Interactive Quizzes"/> </p>
 
 ### 🌌 Discover & Share
 
@@ -186,9 +186,9 @@ Junior Flutter Developer
 
 ---
 
-\<p align="center">
-&#x20; Made with ❤️ and Flutter
-\</p>
+<p align="center">
+Made with ❤️ and Flutter
+</p>
 
 \<p align="center">
 &#x20; \<b>Explore. Learn. Discover.\</b>
