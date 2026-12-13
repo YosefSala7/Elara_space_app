@@ -67,21 +67,21 @@ Take a look inside Elara!
 ### 🚀 Getting Started
 
 <p align="center">
-&#x20; \<img src="screenshots/splash.webp" width="30%" alt="Elara Splash Screen"/>
-&#x20; \<img src="screenshots/home.webp" width="30%" alt="Elara Home Screen"/>
+<img src="screenshots/splash.webp" width="30%" alt="Elara Splash Screen"/>
+<img src="screenshots/home.webp" width="30%" alt="Elara Home Screen"/>
 </p>
 
 ### 🎓 Learn & Explore
 
-<p align="center">   \<img src="screenshots/videos.webp" width="30%" alt="Educational Videos"/>   \<img src="screenshots/quizzes.webp" width="30%" alt="Interactive Quizzes"/> \</p>
+<p align="center">   <img src="screenshots/videos.webp" width="30%" alt="Educational Videos"/>   <img src="screenshots/quizzes.webp" width="30%" alt="Interactive Quizzes"/> </p>
 
 ### 🌌 Discover & Share
 
-<p align="center">   \<img src="screenshots/metrics.webp" width="30%" alt="Weight on Other Planets"/>   \<img src="screenshots/share_card.webp" width="30%" alt="Shareable Weight Card"/> \</p>
+<p align="center">   <img src="screenshots/metrics.webp" width="30%" alt="Weight on Other Planets"/>   <img src="screenshots/share_card.webp" width="30%" alt="Shareable Weight Card"/> </p>
 
 ### ⚙️ Personalization
 
-<p align="center">   \<img src="screenshots/settings.webp" width="30%" alt="Settings Screen"/> \</p>
+<p align="center">   <img src="screenshots/settings.webp" width="30%" alt="Settings Screen"/> </p>
 
 ## 🛠️ Tech Stack & Packages
 
