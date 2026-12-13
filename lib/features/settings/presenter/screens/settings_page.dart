@@ -18,79 +18,82 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Background(
-      child: Padding(
-        padding: EdgeInsets.all(20),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: .start,
-
-            children: [
-              Text(
-                context.tr("Settings"),
-                style: TextStyle(
-                  color: AppColors.white,
-                  fontSize: 24,
-                  fontFamily: FontFamily.audiowide,
+      child: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(20),
+          child: SingleChildScrollView(
+            child: Column(
+              spacing: 20,
+              crossAxisAlignment: .start,
+        
+              children: [
+                Text(
+                  context.tr("Settings"),
+                  style: TextStyle(
+                    color: AppColors.white,
+                    fontSize: 24,
+                    fontFamily: FontFamily.audiowide,
+                  ),
                 ),
-              ),
-              SizedBox(height: 20),
-
-              SettingsCard(
-                children: [
-                  CustomeRow(
-                    title: "Language",
-                    icon: Assets.icons.iconsaxLanguageCircle.svg(),
-                    onTap: () {},
-                    showArrow: false,
-                  ),
-
-                  LanguageSelector(),
-                ],
-              ),
-              SizedBox(height: 24),
-              SettingsCard(
-                children: [
-                  CustomeRow(
-                    title: 'Contact Us',
-                    icon: Assets.icons.iconsaxMessageBubble.svg(),
-                    onTap: () => SettingsPopup.show(context, settingsData[0]),
-                  ),
-
-                  CustomeRow(
-                    title: 'About Us',
-                    icon: Assets.icons.iconsaxChart.svg(),
-                    onTap: () {
-                      SettingsPopup.show(context, settingsData[1]);
-                    },
-                  ),
-
-                  CustomeRow(
-                    title: 'Privacy Policy',
-                    icon: Assets.icons.vector22.svg(),
-                    onTap: () {
-                      SettingsPopup.show(context, settingsData[2]);
-                    },
-                  ),
-
-                  CustomeRow(
-                    title: 'Terms & Conditions',
-                    icon: Assets.icons.iconsaxSaveMinus.svg(),
-                    onTap: () {
-                      SettingsPopup.show(context, settingsData[3]);
-                    },
-                  ),
-
-                  // CustomeRow(
-                  //   title: 'Log Out',
-                  //   icon: Assets.icons.logoutSvgrepoCom.svg(),
-                  //   onTap: () {},
-                  // ),
-                ],
-              ),
-
-              SizedBox(height: 24),
-              Center(child: Branding()),
-            ],
+                SizedBox(height: 20),
+        
+                SettingsCard(
+                  children: [
+                    CustomeRow(
+                      title: "Language",
+                      icon: Assets.icons.iconsaxLanguageCircle.svg(),
+                      onTap: () {},
+                      showArrow: false,
+                    ),
+        
+                    LanguageSelector(),
+                  ],
+                ),
+                SizedBox(height: 24),
+                SettingsCard(
+                  children: [
+                    CustomeRow(
+                      title: 'Contact Us',
+                      icon: Assets.icons.iconsaxMessageBubble.svg(),
+                      onTap: () => SettingsPopup.show(context, settingsData[0]),
+                    ),
+        
+                    CustomeRow(
+                      title: 'About Us',
+                      icon: Assets.icons.iconsaxChart.svg(),
+                      onTap: () {
+                        SettingsPopup.show(context, settingsData[1]);
+                      },
+                    ),
+        
+                    CustomeRow(
+                      title: 'Privacy Policy',
+                      icon: Assets.icons.vector22.svg(),
+                      onTap: () {
+                        SettingsPopup.show(context, settingsData[2]);
+                      },
+                    ),
+        
+                    CustomeRow(
+                      title: 'Terms & Conditions',
+                      icon: Assets.icons.iconsaxSaveMinus.svg(),
+                      onTap: () {
+                        SettingsPopup.show(context, settingsData[3]);
+                      },
+                    ),
+        
+                    // CustomeRow(
+                    //   title: 'Log Out',
+                    //   icon: Assets.icons.logoutSvgrepoCom.svg(),
+                    //   onTap: () {},
+                    // ),
+                  ],
+                ),
+        
+                SizedBox(height: 24),
+                Center(child: Branding()),
+              ],
+            ),
           ),
         ),
       ),

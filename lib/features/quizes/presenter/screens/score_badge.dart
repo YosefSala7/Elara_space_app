@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 import 'package:space_app/l10n/app_localizations.dart';
 import 'package:space_app/core/app_colors.dart';
 import 'package:space_app/core/gen/fonts.gen.dart';
@@ -10,11 +11,10 @@ class ScoreBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return LiquidGlassLayer(child: LiquidGlass(shape: LiquidRoundedSuperellipse(borderRadius: 24), child: Container(
       constraints: const BoxConstraints(minWidth: 76),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: AppColors.white.withValues(alpha: 0.08)),
       ),
@@ -47,6 +47,6 @@ class ScoreBadge extends StatelessWidget {
           ),
         ],
       ),
-    );
+    )));
   }
 }

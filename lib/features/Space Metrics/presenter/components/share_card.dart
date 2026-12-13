@@ -404,14 +404,14 @@ class _ShareVisualCard extends StatelessWidget {
                               children: [
                                 Text(
                                   weight,
-                                  style: Theme.of(context).textTheme.displayMedium
+                                  style: Theme.of(context).textTheme.displayMedium?.copyWith(fontWeight: .w600,fontSize: 30)
                                 ),
 
                                 const SizedBox(width: 10),
 
                                 Text(
                                   context.tr('Kg'),
-                                  style: Theme.of(context).textTheme.titleMedium
+                                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 18,fontWeight: .w600)
                                 ),
                               ],
                             ),

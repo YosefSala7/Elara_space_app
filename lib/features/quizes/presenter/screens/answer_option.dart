@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 import 'package:space_app/l10n/app_localizations.dart';
 import 'package:space_app/core/app_colors.dart';
 import 'package:space_app/core/gen/fonts.gen.dart';
 import 'package:space_app/features/quizes/presenter/manager/quiz_state.dart';
-
-
 
 class AnswerOption extends StatelessWidget {
   const AnswerOption({
@@ -50,25 +49,33 @@ class AnswerOption extends StatelessWidget {
         borderRadius: BorderRadius.circular(40),
         border: Border.all(color: border, width: 1.4),
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(40),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Center(
-              child: Text(
-                context.tr(text),
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: FontFamily.spaceGrotesk,
-                  fontSize: 16,
-                  color: status == AnswerStatus.disabled
-                      ? AppColors.secorndary
-                      : AppColors.white,
+      child: LiquidGlassLayer(
+        child: LiquidGlass(
+          shape: LiquidRoundedSuperellipse(borderRadius: 40),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(40),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                child: Center(
+                  child: Text(
+                    context.tr(text),
+                    maxLines: 2,
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: FontFamily.spaceGrotesk,
+                      fontSize: 16,
+                      color: status == AnswerStatus.disabled
+                          ? AppColors.secorndary
+                          : AppColors.white,
+                    ),
+                  ),
                 ),
               ),
             ),

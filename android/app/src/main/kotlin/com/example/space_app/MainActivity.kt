@@ -1,4 +1,4 @@
-package com.example.space_app
+package com.threedots.elara
 
 import io.flutter.embedding.android.FlutterActivity
 
