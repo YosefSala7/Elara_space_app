@@ -169,19 +169,72 @@ Building Elara was a valuable learning experience that helped me improve my skil
 - Creating engaging educational experiences.
 - Organizing application features and handling different UI states.
 
-## 🚀 Future Improvements
+## 🛣️ Roadmap & Future Improvements
 
-Elara is an ongoing project, and there are always more things to explore and improve.
+Elara is an ongoing project, and there are several improvements planned to make the application a more complete and engaging space-learning platform.
 
-I'm looking forward to adding more interactive features and expanding the learning experience.
+### 🌙 1. Moons Explorer
 
-## 👨‍💻 Developer
+Expand the exploration experience beyond planets by introducing a dedicated section for natural moons across our solar system.
 
-**Youssef Salah**
+**Planned Features:**
+- Explore moons associated with different planets.
+- Display detailed information, including size, mass, gravity, and temperature.
+- Include images and interactive 3D models when available.
+- Discover interesting scientific facts about each moon.
+- Navigate directly from a planet to its moons.
 
-Junior Flutter Developer
+**Goal:** Help users explore more of our solar system and gain a deeper understanding of its natural satellites.
 
-- GitHub: [@YosefSala7](https://github.com/YosefSala7)
+### ☀️ 2. Space Facts of the Day
+
+Introduce a daily space fact feature to give users a new reason to open Elara every day.
+
+**Planned Features:**
+- Display a new interesting space fact every day.
+- Include relevant images and short explanations.
+- Save interesting facts to favorites.
+- Share facts with friends.
+- Send daily local notifications to remind users about new facts.
+
+**Goal:** Encourage daily engagement while making learning about space a continuous and enjoyable experience.
+
+### 🧠 3. Quiz System Improvements
+
+Take the existing quiz experience further with more question types, difficulty levels, and interactive challenges.
+
+**Planned Features:**
+- Introduce Easy, Medium, and Hard difficulty levels.
+- Add True or False and image-based questions.
+- Implement timed quizzes.
+- Introduce Daily Challenges with fresh questions every day.
+- Add a Random Quiz mode covering different space topics.
+- Provide explanations and additional scientific information after each answer.
+- Introduce achievements and rewards for completing quiz challenges.
+
+**Goal:** Make learning more interactive and challenging while helping users improve their knowledge through different quiz experiences.
+
+### 🎯 Expected Outcome
+
+These improvements aim to evolve Elara from a planetary information application into a more complete interactive educational platform, combining:
+
+- **Exploration:** Discovering planets, moons, and other space objects.
+- **Education:** Learning through videos, scientific facts, and detailed information.
+- **Engagement:** Daily challenges, notifications, and personalized content.
+- **Gamification:** Quizzes, achievements, and rewards.
+
+The ultimate goal is to make exploring space an experience users enjoy coming back to.
+
+👥 Development Team
+
+Elara is a collaborative project developed by:
+
+Youssef Salah
+
+Laila Alaa
+
+Mariam Khalid
+
 - Repository: [Elara Space App](https://github.com/YosefSala7/Elara_space_app)
 
 ---
@@ -190,6 +243,6 @@ Junior Flutter Developer
 Made with ❤️ and Flutter
 </p>
 
-\<p align="center">
-&#x20; \<b>Explore. Learn. Discover.\</b>
-\</p>
+<p align="center">
+ <b>Explore. Learn. Discover.</b>
+</p>
