@@ -1,11 +1,11 @@
 # 🌌 Elara — Space Exploration App
 
-\<p align="center">
-&#x20; \<h3 align="center">Explore the Universe. Discover Beyond.\</h3>
-&#x20; \<p align="center">
-&#x20;   An interactive space exploration application built with Flutter, designed to make learning about the universe more engaging through 3D exploration, educational content, quizzes, and social sharing.
-&#x20; \</p>
-\</p>
+<p align="center">
+<h3 align="center">Explore the Universe. Discover Beyond.</h3>
+<p align="center">
+  An interactive space exploration application built with Flutter, designed to make learning about the universe more engaging through 3D exploration, educational content, quizzes, and social sharing.
+</p>
+</p>
 
 ---
 
