@@ -20,8 +20,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await LiquidGlass.precache();
   await Supabase.initialize(
-    url: const String.fromEnvironment('SUPABASE_URL'),
-    publishableKey: const String.fromEnvironment('SUPABASE_KEY'),
+    url: 'https://tuhhvfjgyiliqfvnyuli.supabase.co',
+    publishableKey: 'sb_publishable_hFt3r7R3FUpGZufsmXDyvw_CCNjNr4b',
   );
   runApp(const MyApp());
 }
